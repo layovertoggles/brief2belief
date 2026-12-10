@@ -16,7 +16,7 @@
         <meta property="og:title" content="Brief2Belief"><meta property="og:site_name" content="BЯIΞⅎ2BΞLIΞⅎ "><meta property="og:description" content="SOUND OFF"><meta property="og:url" content="https://brief2belief.com/"><meta property="og:type" content="article">
         
         <link rel="stylesheet" href="https://brief2belief.com/assets/css/style.css?v&#x3D;4ed558ad235f7177b1654f8815ee7cc8">
-        <script type="application/ld+json">{"@context":"http://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://brief2belief.com/"},"headline":"Brief2Belief","datePublished":"2026-11-23T12:24+01:00","dateModified":"2026-12-10T02:03+01:00","description":"SOUND OFF","author":{"@type":"Person","name":"kb","url":"https://brief2belief.com/authors/kb/"},"publisher":{"@type":"Organization","name":"kb"}}</script>
+        <script type="application/ld+json">{"@context":"http://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://brief2belief.com/"},"headline":"Brief2Belief","datePublished":"2026-11-23T12:24+01:00","dateModified":"2026-12-10T02:06+01:00","description":"SOUND OFF","author":{"@type":"Person","name":"kb","url":"https://brief2belief.com/authors/kb/"},"publisher":{"@type":"Organization","name":"kb"}}</script>
         <noscript>
             <style>
                 img[loading] {
@@ -113,6 +113,7 @@ if (location.pathname.replace(/\/$/, '') === '/thanks') {
 
          <div class="entry-wrapper content__entry">           
             <div><div style="margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:0 var(--page-margin);margin-bottom:40px;box-sizing:border-box;">
+
   <div style="position:relative;width:100%;padding-top:56.25%;overflow:hidden;background:#000;">
 
     <video loading="lazy"       id="brief-video"
@@ -139,7 +140,48 @@ if (location.pathname.replace(/\/$/, '') === '/thanks') {
     >SOUND OFF</button>
 
   </div>
-</div></div>
+
+  <div style="height:3px;background:rgba(128,128,128,0.25);width:100%;cursor:pointer;" id="brief-progress">
+    <div id="brief-progress-fill" style="height:100%;width:0%;background:#ff5a1f;transition:width 0.1s linear;"></div>
+  </div>
+
+</div>
+
+<script>
+(function() {
+  var video = document.getElementById('brief-video');
+  var progress = document.getElementById('brief-progress');
+  var fill = document.getElementById('brief-progress-fill');
+
+  if (!video || !progress || !fill) return;
+
+  video.addEventListener('timeupdate', function() {
+    if (video.duration && isFinite(video.duration)) {
+      fill.style.width = (video.currentTime / video.duration * 100) + '%';
+    }
+  });
+
+  function seek(e) {
+    if (!video.duration || !isFinite(video.duration)) return;
+
+    var rect = progress.getBoundingClientRect();
+    var position = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    video.currentTime = position * video.duration;
+  }
+
+  progress.addEventListener('click', seek);
+
+  progress.addEventListener('pointerdown', function(e) {
+    seek(e);
+    progress.setPointerCapture(e.pointerId);
+  });
+
+  progress.addEventListener('pointermove', function(e) {
+    if (e.buttons === 1) seek(e);
+  });
+})();
+</script>
+</div>
 
   <div  class="gallery-wrapper gallery-wrapper--full">
     <div class="gallery" data-columns="2">
