@@ -5,7 +5,7 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
             <title>B2B * Making your business matter</title>
-        
+        <meta name="description" content="SOUND OFF">
          
         <meta name="generator" content="Publii Open-Source CMS for Static Site">
 
@@ -13,10 +13,10 @@
         <link rel="alternate" type="application/atom+xml" href="https://brief2belief.com/feed.xml" title="BЯIΞⅎ2BΞLIΞⅎ  - RSS">
 <link rel="alternate" type="application/json" href="https://brief2belief.com/feed.json" title="BЯIΞⅎ2BΞLIΞⅎ  - JSON">
 
-        <meta property="og:title" content="Brief2Belief"><meta property="og:site_name" content="BЯIΞⅎ2BΞLIΞⅎ "><meta property="og:description" content=""><meta property="og:url" content="https://brief2belief.com/"><meta property="og:type" content="article">
+        <meta property="og:title" content="Brief2Belief"><meta property="og:site_name" content="BЯIΞⅎ2BΞLIΞⅎ "><meta property="og:description" content="SOUND OFF"><meta property="og:url" content="https://brief2belief.com/"><meta property="og:type" content="article">
         
         <link rel="stylesheet" href="https://brief2belief.com/assets/css/style.css?v&#x3D;4ed558ad235f7177b1654f8815ee7cc8">
-        <script type="application/ld+json">{"@context":"http://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://brief2belief.com/"},"headline":"Brief2Belief","datePublished":"2026-11-23T12:24+01:00","dateModified":"2026-12-10T02:01+01:00","description":"","author":{"@type":"Person","name":"kb","url":"https://brief2belief.com/authors/kb/"},"publisher":{"@type":"Organization","name":"kb"}}</script>
+        <script type="application/ld+json">{"@context":"http://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://brief2belief.com/"},"headline":"Brief2Belief","datePublished":"2026-11-23T12:24+01:00","dateModified":"2026-12-10T02:03+01:00","description":"SOUND OFF","author":{"@type":"Person","name":"kb","url":"https://brief2belief.com/authors/kb/"},"publisher":{"@type":"Organization","name":"kb"}}</script>
         <noscript>
             <style>
                 img[loading] {
@@ -113,8 +113,11 @@ if (location.pathname.replace(/\/$/, '') === '/thanks') {
 
          <div class="entry-wrapper content__entry">           
             <div><div style="margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:0 var(--page-margin);margin-bottom:40px;box-sizing:border-box;">
-  <div style="position:relative;width:100%;padding-top:56.25%;overflow:hidden;">
-    <video loading="lazy"       autoplay
+  <div style="position:relative;width:100%;padding-top:56.25%;overflow:hidden;background:#000;">
+
+    <video loading="lazy"       id="brief-video"
+      autoplay
+      muted
       loop
       playsinline
       preload="metadata"
@@ -122,6 +125,19 @@ if (location.pathname.replace(/\/$/, '') === '/thanks') {
     >
       <source src="/media/files/Brief2Belief.mp4" type="video/mp4">
     </video>
+
+    <button
+      id="brief-sound"
+      type="button"
+      onclick="
+        var video = document.getElementById('brief-video');
+        video.muted = !video.muted;
+        this.textContent = video.muted ? 'SOUND OFF' : 'SOUND ON';
+        video.play();
+      "
+      style="position:absolute;right:20px;bottom:20px;z-index:2;background:rgba(0,0,0,0.65);color:#fff;border:1px solid rgba(255,255,255,0.6);padding:10px 16px;font-size:12px;letter-spacing:1px;cursor:pointer;"
+    >SOUND OFF</button>
+
   </div>
 </div></div>
 
